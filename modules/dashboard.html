@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Booking Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50">
+
+
+
+    <div class="space-y-4">
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-lg shadow-sm p-4 border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">Total Bookings</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-1">1,248</h3>
+                        <p class="text-green-600 text-xs mt-1">
+                            <i class="fas fa-arrow-up mr-1"></i>12%
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calendar-check text-orange-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-4 border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">Revenue</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-1">$42,580</h3>
+                        <p class="text-green-600 text-xs mt-1">
+                            <i class="fas fa-arrow-up mr-1"></i>8%
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-green-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-4 border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">Pending</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-1">24</h3>
+                        <p class="text-orange-600 text-xs mt-1">
+                            <i class="fas fa-clock mr-1"></i>Needs action
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-clock text-blue-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-4 border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-xs">Occupancy</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-1">78%</h3>
+                        <p class="text-green-600 text-xs mt-1">
+                            <i class="fas fa-arrow-up mr-1"></i>5%
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-purple-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Revenue Chart -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">Revenue Overview</h3>
+                    <select class="border rounded-lg px-3 py-1 text-sm">
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                    </select>
+                </div>
+                <div class="h-64">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Booking Chart -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">Booking Trends</h3>
+                    <select class="border rounded-lg px-3 py-1 text-sm">
+                        <option>By Day</option>
+                        <option>By Week</option>
+                        <option>By Month</option>
+                    </select>
+                </div>
+                <div class="h-64">
+                    <canvas id="bookingChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity & Upcoming Bookings -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-check text-orange-500 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800">New booking confirmed for <span class="font-semibold">Beach
+                                    Resort</span></p>
+                            <p class="text-xs text-gray-500 mt-1">2 minutes ago</p>
+                        </div>
+                        <span class="status-badge status-confirmed">Confirmed</span>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-credit-card text-green-500 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800">Payment received for booking <span
+                                    class="font-semibold">#BK12348</span></p>
+                            <p class="text-xs text-gray-500 mt-1">1 hour ago</p>
+                        </div>
+                        <span class="text-green-600 font-semibold">$850</span>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-user-plus text-blue-500 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800">New customer registered: <span class="font-semibold">Sarah
+                                    Johnson</span></p>
+                            <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-times text-red-500 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800">Booking <span class="font-semibold">#BK12340</span>
+                                was cancelled</p>
+                            <p class="text-xs text-gray-500 mt-1">5 hours ago</p>
+                        </div>
+                        <span class="status-badge status-cancelled">Cancelled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Check-ins -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Upcoming Check-ins (Today)</h3>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-sm">8 Bookings</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg">
+                        <div>
+                            <p class="font-medium text-gray-800">John Smith</p>
+                            <p class="text-sm text-gray-600">Room 301 • Beach Resort</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Check-in: 2:00 PM</p>
+                            <span class="px-2 py-1 bg-white text-orange-600 text-xs rounded">Pending</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border">
+                        <div>
+                            <p class="font-medium text-gray-800">Emma Wilson</p>
+                            <p class="text-sm text-gray-600">Suite 205 • Mountain Lodge</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Check-in: 3:00 PM</p>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded">Confirmed</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border">
+                        <div>
+                            <p class="font-medium text-gray-800">Robert Chen</p>
+                            <p class="text-sm text-gray-600">Villa 12 • Tropical Resort</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Check-in: 4:30 PM</p>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded">Confirmed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- Main Script -->
+    <script src="/modules/dashboard.js"></script>
+    <!-- <script src="/script.js"></script> -->
+</body>
+
+</html>

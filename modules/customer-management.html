@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Booking Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Main Container -->
+    <div class="flex h-screen">
+
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+
+            <div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800">Customer Management</h3>
+                <p class="text-gray-600">View and manage customer profiles</p>
+            </div>
+            <div class="flex space-x-3">
+                <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center space-x-2">
+                    <i class="fas fa-filter"></i>
+                    <span>Advanced Filters</span>
+                </button>
+                <button class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center space-x-2">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Customer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            <div class="text-center p-4 border rounded-lg">
+                <p class="text-2xl font-bold text-gray-800">1,248</p>
+                <p class="text-sm text-gray-600">Total Customers</p>
+            </div>
+            <div class="text-center p-4 border rounded-lg">
+                <p class="text-2xl font-bold text-gray-800">342</p>
+                <p class="text-sm text-gray-600">Active This Month</p>
+            </div>
+            <div class="text-center p-4 border rounded-lg">
+                <p class="text-2xl font-bold text-gray-800">$42K</p>
+                <p class="text-sm text-gray-600">Avg. Lifetime Value</p>
+            </div>
+            <div class="text-center p-4 border rounded-lg">
+                <p class="text-2xl font-bold text-orange-800">4.8</p>
+                <p class="text-sm text-orange-600">Avg. Rating</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="md:col-span-2">
+                <div class="relative">
+                    <input type="text" placeholder="Search customers by name, email, or phone..." class="w-full border rounded-lg px-3 py-2 pl-10">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+            <div>
+                <select class="w-full border rounded-lg px-3 py-2">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="vip">VIP</option>
+                </select>
+            </div>
+            <div>
+                <select class="w-full border rounded-lg px-3 py-2">
+                    <option value="">Sort By</option>
+                    <option value="recent">Most Recent</option>
+                    <option value="bookings">Most Bookings</option>
+                    <option value="spent">Highest Spent</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customers List -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Customer Card 1 -->
+        <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+            <div class="p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-orange-600 font-bold text-lg">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">John Doe</h4>
+                            <p class="text-sm text-gray-600">john.doe@email.com</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">VIP</span>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Bookings</span>
+                        <span class="font-medium">12</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Total Spent</span>
+                        <span class="font-medium">$8,450</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Last Booking</span>
+                        <span class="font-medium">Oct 10, 2024</span>
+                    </div>
+                </div>
+
+                <div class="flex space-x-2">
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-eye mr-1"></i> View
+                    </button>
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-envelope mr-1"></i> Email
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Card 2 -->
+        <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+            <div class="p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-blue-600 font-bold text-lg">SW</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Sarah Wilson</h4>
+                            <p class="text-sm text-gray-600">sarah@example.com</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Regular</span>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Bookings</span>
+                        <span class="font-medium">5</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Total Spent</span>
+                        <span class="font-medium">$3,200</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Last Booking</span>
+                        <span class="font-medium">Sep 28, 2024</span>
+                    </div>
+                </div>
+
+                <div class="flex space-x-2">
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-eye mr-1"></i> View
+                    </button>
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </button>
+                    <button class="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                        <i class="fas fa-envelope mr-1"></i> Email
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add more customer cards as needed -->
+    </div>
+
+    <!-- Customer Segments -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Customer Segments</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-800">VIP Customers</h4>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">48</span>
+                </div>
+                <p class="text-sm text-gray-600">Top 10% spenders with premium benefits</p>
+            </div>
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-800">Frequent Travelers</h4>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">156</span>
+                </div>
+                <p class="text-sm text-gray-600">3+ bookings in last 6 months</p>
+            </div>
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-800">New Customers</h4>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">89</span>
+                </div>
+                <p class="text-sm text-gray-600">First booking in last 30 days</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+    </div>
+
+
+
+
+    <!-- Main Script -->
+    <script src="/modules/customer-management.js"></script>
+</body>
+
+</html>

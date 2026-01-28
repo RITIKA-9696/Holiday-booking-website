@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Booking Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50">
+   
+            <div class="space-y-6">
+                <!-- Header with Stats -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Banner Management</h3>
+                            <p class="text-gray-600">Create and manage promotional banners</p>
+                        </div>
+                        <button id="create-banner-btn"
+                            class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center space-x-2">
+                            <i class="fas fa-plus"></i>
+                            <span>Create New Banner</span>
+                        </button>
+                    </div>
+
+                    <!-- Banner Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-orange-800">Active Banners</p>
+                                    <h4 class="text-2xl font-bold text-orange-900 mt-1">8</h4>
+                                </div>
+                                <i class="fas fa-flag text-orange-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-blue-800">Total Clicks</p>
+                                    <h4 class="text-2xl font-bold text-blue-900 mt-1">2,458</h4>
+                                </div>
+                                <i class="fas fa-mouse-pointer text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-green-800">Conversion Rate</p>
+                                    <h4 class="text-2xl font-bold text-green-900 mt-1">4.2%</h4>
+                                </div>
+                                <i class="fas fa-chart-line text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-purple-800">Scheduled</p>
+                                    <h4 class="text-2xl font-bold text-purple-900 mt-1">3</h4>
+                                </div>
+                                <i class="fas fa-calendar text-purple-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Search Banners</label>
+                            <div class="relative">
+                                <input type="text" placeholder="Search by title, campaign..."
+                                    class="w-full border rounded-lg px-3 py-2 pl-10">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                            <select class="w-full border rounded-lg px-3 py-2">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="scheduled">Scheduled</option>
+                                <option value="expired">Expired</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Banner Type</label>
+                            <select class="w-full border rounded-lg px-3 py-2">
+                                <option value="">All Types</option>
+                                <option value="hero">Hero Banner</option>
+                                <option value="sidebar">Sidebar</option>
+                                <option value="popup">Popup</option>
+                                <option value="notification">Notification Bar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Campaign</label>
+                            <select class="w-full border rounded-lg px-3 py-2">
+                                <option value="">All Campaigns</option>
+                                <option value="summer">Summer Sale</option>
+                                <option value="winter">Winter Getaway</option>
+                                <option value="weekend">Weekend Special</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banners Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Banner Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&h-200&fit=crop"
+                                alt="Summer Sale Banner" class="w-full h-48 object-cover">
+                            <span
+                                class="absolute top-3 right-3 px-3 py-1 bg-orange-500 text-white text-xs rounded-full">Active</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Summer Sale 2024</h4>
+                                    <p class="text-sm text-gray-600">Hero Banner • Homepage</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-600">CTR: 3.2%</p>
+                                    <p class="text-xs text-gray-500">1200 clicks</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                                <span><i class="fas fa-calendar-alt mr-1"></i> Jun 1 - Aug 31</span>
+                                <span><i class="fas fa-eye mr-1"></i> 37,500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <button
+                                    class="px-3 py-1 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                                    <i class="fas fa-edit mr-1"></i> Edit
+                                </button>
+                                <button
+                                    class="px-3 py-1 bg-orange-50 text-orange-600 rounded-lg text-sm hover:bg-orange-100">
+                                    <i class="fas fa-chart-bar mr-1"></i> Analytics
+                                </button>
+                                <button
+                                    class="px-3 py-1 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                                    <i class="fas fa-copy mr-1"></i> Duplicate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=200&fit=crop"
+                                alt="Beach Resort" class="w-full h-48 object-cover">
+                            <span
+                                class="absolute top-3 right-3 px-3 py-1 bg-blue-500 text-white text-xs rounded-full">Scheduled</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Tropical Getaway</h4>
+                                    <p class="text-sm text-gray-600">Sidebar • All Pages</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-600">CTR: 2.8%</p>
+                                    <p class="text-xs text-gray-500">850 clicks</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                                <span><i class="fas fa-calendar-alt mr-1"></i> Starts Oct 20</span>
+                                <span><i class="fas fa-eye mr-1"></i> 30,400</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <button
+                                    class="px-3 py-1 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                                    <i class="fas fa-edit mr-1"></i> Edit
+                                </button>
+                                <button
+                                    class="px-3 py-1 bg-orange-50 text-orange-600 rounded-lg text-sm hover:bg-orange-100">
+                                    <i class="fas fa-chart-bar mr-1"></i> Analytics
+                                </button>
+                                <button
+                                    class="px-3 py-1 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">
+                                    <i class="fas fa-copy mr-1"></i> Duplicate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add New Banner Card -->
+                    <div
+                        class="border-2 border-dashed border-gray-300 rounded-xl hover:border-orange-400 hover:bg-orange-50 transition-colors">
+                        <div class="h-full flex flex-col items-center justify-center p-8 text-center cursor-pointer"
+                            id="add-banner-card">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-plus text-orange-500 text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Create New Banner</h4>
+                            <p class="text-sm text-gray-600">Design a new promotional banner</p>
+                            <button
+                                class="mt-4 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm">
+                                Start Creating
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Templates Section -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Banner Templates</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <div class="border rounded-lg overflow-hidden cursor-pointer hover:border-orange-400">
+                            <img src="https://via.placeholder.com/200x100/FF6B35/FFFFFF?text=Hero" alt="Hero Template"
+                                class="w-full h-20 object-cover">
+                            <div class="p-2 text-center">
+                                <p class="text-xs font-medium text-gray-800">Hero Banner</p>
+                            </div>
+                        </div>
+                        <div class="border rounded-lg overflow-hidden cursor-pointer hover:border-orange-400">
+                            <img src="https://via.placeholder.com/200x300/FF9A62/FFFFFF?text=Sidebar"
+                                alt="Sidebar Template" class="w-full h-20 object-cover">
+                            <div class="p-2 text-center">
+                                <p class="text-xs font-medium text-gray-800">Sidebar</p>
+                            </div>
+                        </div>
+                        <!-- Add more template thumbnails -->
+                    </div>
+                </div>
+            </div>
+
+       
+
+
+
+
+    <!-- Main Script -->
+    <script src="/modules/banner-management.js"></script>
+</body>
+
+</html>
